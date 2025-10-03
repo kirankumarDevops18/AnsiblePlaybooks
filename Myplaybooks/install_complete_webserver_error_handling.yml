@@ -1,0 +1,44 @@
+---
+- name: my test playbook
+  hosts: all
+  become: true
+  tasks:
+    - name: install httpd package
+      yum:
+        name: http
+        state: installed
+      when: ansible_os_family == "RedHat"
+      ignore_errors: yes
+
+    - name: start httpd service
+      service:
+        name: https
+        state: started
+      ignore_errors: yes  
+      when: ansible_os_family == "RedHat"
+      ignore_errors: yes
+
+    - name: copy index.html
+      copy:
+        src: /home/ansadmin/index.html
+        dest: /var/www/html
+        mode: 0666
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

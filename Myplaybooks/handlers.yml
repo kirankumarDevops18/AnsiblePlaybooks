@@ -1,0 +1,16 @@
+---
+- name: my test playbook
+  hosts: all
+  become: true
+  tasks:
+    - name: Install httpd package
+      package: 
+        name: httpd
+        state: installed
+      notify: start apache
+
+  handlers:
+    - name: start apache
+      service: 
+        name: httpd
+        state: started 
